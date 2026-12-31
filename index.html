@@ -1,7 +1,544 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jared Romano — Software &amp; Embedded Builder · Colorado</title>
+  <meta name="description" content="Personal portfolio of Jared Romano — software engineer and hardware tinkerer in Loveland, Colorado building cloud web apps, .NET tools, and microcontroller hardware." />
+  <meta property="og:title" content="Jared Romano — Software & Embedded Builder" />
+  <meta property="og:description" content="Building web apps, .NET tools, and embedded hardware from Northern Colorado." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jaredromano.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
 <body>
-<h1>Hello World</h1>
-<p>I'm hosted with GitHub Pages.</p>
+  <!-- Procedural Topographic Contour Canvas -->
+  <canvas id="topo-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path d="M2 19L9.5 6L14 13.5L17.5 8.5L22 19H2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="18.5" cy="5.5" r="2" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span class="brand-name">jaredromano</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#elevation">Front Range</a>
+        <a href="#stack">Stack</a>
+        <button id="snow-toggle" class="snow-btn" type="button" aria-pressed="false" title="Toggle alpine snowfall">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17"/>
+          </svg>
+          <span>Snow</span>
+        </button>
+        <a class="nav-cta" href="https://github.com/jaredromano" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 14L14 6M8 6h6v6"/>
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="telemetry-bar" aria-label="Location and elevation telemetry">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="mono">40.3978&deg; N, 105.0750&deg; W</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class="mono">LOVELAND, CO</span>
+          <span class="sep hide-sm" aria-hidden="true">/</span>
+          <span class="mono elev-readout hide-sm" id="elev-readout">TOPO 9,840 FT</span>
+        </div>
+
+        <h1 class="hero-title">
+          Jared Romano<span class="accent-dot">.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Software engineer &amp; hardware tinkerer along Colorado's Front Range.
+          I build <span class="hl-cyan">cloud-native web apps</span>, <span class="hl-snow">.NET desktop systems</span>,
+          and <span class="hl-amber">microcontroller hardware</span> for skiing, brewing, and automation.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">
+            Explore Projects
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 4v12M5 11l5 5 5-5"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/jaredromano" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+            github.com/jaredromano
+          </a>
+        </div>
+
+        <div class="hero-stats" aria-label="Highlights">
+          <div class="stat">
+            <span class="stat-val mono">74</span>
+            <span class="stat-label">Mountains tracked in Powder Weasels</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val mono">&lt; 30 KB</span>
+            <span class="stat-label">Arduino brew pump firmware budget</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val mono" id="gh-repo-count">2015+</span>
+            <span class="stat-label" id="gh-repo-label">Building on GitHub since 2015</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered Alpine Ridge Silhouette -->
+      <div class="ridge-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,96 L120,74 L230,86 L380,40 L510,72 L640,26 L785,68 L920,34 L1060,64 L1210,18 L1340,62 L1440,46 L1440,120 L0,120 Z" fill="rgba(56,189,248,0.06)"/>
+          <path d="M0,104 L180,82 L310,94 L465,58 L610,88 L760,46 L915,82 L1090,48 L1265,78 L1440,60 L1440,120 L0,120 Z" fill="#0b121b"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">01 // SELECTED WORK</p>
+            <h2 class="section-title">Public Projects</h2>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" type="button" data-filter="web" role="tab" aria-selected="false">Web &amp; Cloud</button>
+            <button class="filter-btn" type="button" data-filter="hardware" role="tab" aria-selected="false">Embedded &amp; PCB</button>
+            <button class="filter-btn" type="button" data-filter="desktop" role="tab" aria-selected="false">.NET &amp; Go</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Featured Flagship Card: Powder Weasels -->
+          <article class="card card-featured" data-category="web">
+            <div class="card-featured-body">
+              <div class="card-top">
+                <span class="badge badge-cyan">Featured · Web &amp; Cloud</span>
+                <span class="mono card-year">2026</span>
+              </div>
+              <h3 class="card-title">Powder Weasels</h3>
+              <p class="card-desc">
+                An installable snow-forecast PWA built for friends — tracking 10-day snowfall by
+                base, mid, and summit elevation across 74 ski areas from three weather models,
+                paired with USDA SNOTEL base depths, custom storm push alerts, and a shared
+                &ldquo;who's skiing when&rdquo; board.
+              </p>
+              <div class="card-highlights">
+                <span><strong>Arch:</strong> 1 Cloudflare Worker + D1 + 5 Cron Jobs</span>
+                <span><strong>Data:</strong> Open-Meteo &amp; USDA NRCS SNOTEL</span>
+              </div>
+              <div class="tags">
+                <span>TypeScript</span>
+                <span>Cloudflare Workers</span>
+                <span>D1 SQL</span>
+                <span>PWA</span>
+                <span>Vite</span>
+                <span>Playwright</span>
+              </div>
+              <div class="card-links">
+                <a class="link-primary" href="https://github.com/jaredromano/powder-weasels" target="_blank" rel="noopener noreferrer">
+                  View Repository
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 14L14 6M8 6h6v6"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Elevation Profile Graphic -->
+            <div class="card-featured-visual" aria-hidden="true">
+              <div class="mini-panel">
+                <div class="mini-panel-head mono">
+                  <span>ELEVATION BANDS</span>
+                  <span class="hl-cyan">3 MODELS</span>
+                </div>
+                <svg class="elev-svg" viewBox="0 0 320 170" fill="none">
+                  <defs>
+                    <linearGradient id="mtnFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Horizontal elevation guide lines -->
+                  <line x1="16" y1="36" x2="304" y2="36" stroke="#223246" stroke-dasharray="3 4"/>
+                  <line x1="16" y1="84" x2="304" y2="84" stroke="#223246" stroke-dasharray="3 4"/>
+                  <line x1="16" y1="132" x2="304" y2="132" stroke="#223246" stroke-dasharray="3 4"/>
+                  <!-- Mountain profile -->
+                  <path d="M16 148 L74 126 L122 104 L176 46 L218 36 L256 76 L304 148 Z" fill="url(#mtnFill)"/>
+                  <path d="M16 148 L74 126 L122 104 L176 46 L218 36 L256 76 L304 148" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+                  <!-- Band markers -->
+                  <circle cx="218" cy="36" r="4.5" fill="#f59e0b"/>
+                  <circle cx="148" cy="84" r="4" fill="#38bdf8"/>
+                  <circle cx="74" cy="126" r="4" fill="#94a3b8"/>
+                  <!-- Labels -->
+                  <text x="228" y="32" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10">SUMMIT 13,050'</text>
+                  <text x="22" y="79" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10">MID 11,560'</text>
+                  <text x="22" y="122" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="10">BASE 10,780'</text>
+                </svg>
+                <div class="mini-panel-foot mono">
+                  <span>SNOTEL DEPTH</span>
+                  <span class="hl-amber">STORM ALERTS ON</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Brewmano.Arduino -->
+          <article class="card" data-category="hardware">
+            <div class="card-top">
+              <span class="badge badge-amber">Embedded · Firmware</span>
+              <span class="mono card-year">2020</span>
+            </div>
+            <h3 class="card-title">Brewmano.Arduino</h3>
+            <p class="card-desc">
+              Compact 5V PWM brew-pump controller engineered to fit under 30 KB on an Arduino Nano or Uno.
+              Features a rotary-encoder menu on a 20&times;4 LCD, DS1307 real-time clock syncing, motor override
+              debounce, e-stop handling, and a built-in mash timer.
+            </p>
+            <div class="tags">
+              <span>C++</span>
+              <span>Arduino</span>
+              <span>PlatformIO</span>
+              <span>PWM</span>
+              <span>DS1307 RTC</span>
+            </div>
+            <div class="card-links">
+              <a class="link-primary" href="https://github.com/jaredromano/Brewmano.Arduino" target="_blank" rel="noopener noreferrer">
+                View Repository
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 14L14 6M8 6h6v6"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- AquariumControl.Arduino + AC.Eagle -->
+          <article class="card" data-category="hardware">
+            <div class="card-top">
+              <span class="badge badge-amber">Embedded · PCB</span>
+              <span class="mono card-year">2018–2020</span>
+            </div>
+            <h3 class="card-title">Aquarium Controller &amp; Eagle PCB</h3>
+            <p class="card-desc">
+              Custom reef aquarium controller combining Arduino firmware, documentation, and schematics
+              with a dedicated Eagle CAD lighting control module PCB (<code>AC.Eagle</code>).
+            </p>
+            <div class="tags">
+              <span>C++</span>
+              <span>Arduino</span>
+              <span>Eagle CAD</span>
+              <span>Schematics</span>
+            </div>
+            <div class="card-links">
+              <a class="link-primary" href="https://github.com/jaredromano/AquariumControl.Arduino" target="_blank" rel="noopener noreferrer">
+                Firmware
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 14L14 6M8 6h6v6"/>
+                </svg>
+              </a>
+              <a class="link-secondary" href="https://github.com/jaredromano/AC.Eagle" target="_blank" rel="noopener noreferrer">
+                AC.Eagle PCB
+              </a>
+            </div>
+          </article>
+
+          <!-- LCR Game -->
+          <article class="card" data-category="desktop">
+            <div class="card-top">
+              <span class="badge badge-slate">Desktop · .NET</span>
+              <span class="mono card-year">2021</span>
+            </div>
+            <h3 class="card-title">LCR Game Simulator</h3>
+            <p class="card-desc">
+              A .NET 5 WPF simulator for Left-Center-Right that runs configurable player counts and
+              thousands of games, plotting turn-length and winner distributions onto interactive line charts.
+            </p>
+            <div class="tags">
+              <span>C#</span>
+              <span>.NET 5</span>
+              <span>WPF</span>
+              <span>Simulation</span>
+            </div>
+            <div class="card-links">
+              <a class="link-primary" href="https://github.com/jaredromano/LCR_Game" target="_blank" rel="noopener noreferrer">
+                View Repository
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 14L14 6M8 6h6v6"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Brumano.Uno -->
+          <article class="card" data-category="desktop">
+            <div class="card-top">
+              <span class="badge badge-slate">Cross-Platform · UI</span>
+              <span class="mono card-year">2021</span>
+            </div>
+            <h3 class="card-title">Brumano.Uno</h3>
+            <p class="card-desc">
+              Cross-platform Uno Platform + Prism MVVM prototype exploring a touch-friendly companion UI
+              for the Brewmano hardware controller — complete with mash countdown timer and radial pump gauge.
+            </p>
+            <div class="tags">
+              <span>C#</span>
+              <span>Uno Platform</span>
+              <span>Prism MVVM</span>
+              <span>XAML</span>
+            </div>
+            <div class="card-links">
+              <a class="link-primary" href="https://github.com/jaredromano/Brumano.Uno" target="_blank" rel="noopener noreferrer">
+                View Repository
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 14L14 6M8 6h6v6"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Exercism Go -->
+          <article class="card" data-category="desktop">
+            <div class="card-top">
+              <span class="badge badge-cyan">Language · Go</span>
+              <span class="mono card-year">2026</span>
+            </div>
+            <h3 class="card-title">Exercism Go Track</h3>
+            <p class="card-desc">
+              A running collection of Go exercises synced from Exercism — practicing clean Go idioms,
+              standard library ergonomics, slices, interfaces, and test-driven problem solving.
+            </p>
+            <div class="tags">
+              <span>Go</span>
+              <span>Exercism</span>
+              <span>Testing</span>
+            </div>
+            <div class="card-links">
+              <a class="link-primary" href="https://github.com/jaredromano/Exercism-go" target="_blank" rel="noopener noreferrer">
+                View Repository
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 14L14 6M8 6h6v6"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Colorado Front Range Elevation Explorer -->
+    <section id="elevation" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">02 // FRONT RANGE TELEMETRY</p>
+            <h2 class="section-title">Colorado Alpine Elevation Explorer</h2>
+          </div>
+          <p class="section-note">
+            Pick a Front Range or Rockies resort to compare summit elevation, vertical drop, and terrain profile.
+          </p>
+        </div>
+
+        <div class="alpine-widget">
+          <div class="peak-selector" role="tablist" aria-label="Select Colorado ski mountain">
+            <button class="peak-btn active" type="button" data-peak="abasin" role="tab" aria-selected="true">
+              <span class="peak-name">Arapahoe Basin</span>
+              <span class="mono peak-elev">13,050'</span>
+            </button>
+            <button class="peak-btn" type="button" data-peak="loveland" role="tab" aria-selected="false">
+              <span class="peak-name">Loveland</span>
+              <span class="mono peak-elev">13,010'</span>
+            </button>
+            <button class="peak-btn" type="button" data-peak="copper" role="tab" aria-selected="false">
+              <span class="peak-name">Copper Mountain</span>
+              <span class="mono peak-elev">12,313'</span>
+            </button>
+            <button class="peak-btn" type="button" data-peak="winterpark" role="tab" aria-selected="false">
+              <span class="peak-name">Winter Park</span>
+              <span class="mono peak-elev">12,060'</span>
+            </button>
+            <button class="peak-btn" type="button" data-peak="steamboat" role="tab" aria-selected="false">
+              <span class="peak-name">Steamboat</span>
+              <span class="mono peak-elev">10,568'</span>
+            </button>
+          </div>
+
+          <div class="peak-display">
+            <div class="peak-meta">
+              <div>
+                <h3 id="peak-title" class="peak-display-title">Arapahoe Basin</h3>
+                <p id="peak-region" class="mono peak-display-sub">CONTINENTAL DIVIDE · SUMMIT COUNTY, CO</p>
+              </div>
+              <span id="peak-pass" class="badge badge-cyan">Ikon Pass</span>
+            </div>
+
+            <div class="peak-chart-wrap">
+              <svg id="peak-svg" viewBox="0 0 600 180" fill="none" role="img" aria-label="Mountain elevation profile">
+                <defs>
+                  <linearGradient id="ridgeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+                    <stop offset="65%" stop-color="#0ea5e9" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#090e14" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Grid (aligned with elevToY: 13k=28.5, 11k=70.5, 9k=112.5, 7k=154.5) -->
+                <line x1="0" y1="28.5" x2="600" y2="28.5" stroke="#1e2d3f" stroke-dasharray="4 6"/>
+                <line x1="0" y1="70.5" x2="600" y2="70.5" stroke="#1e2d3f" stroke-dasharray="4 6"/>
+                <line x1="0" y1="112.5" x2="600" y2="112.5" stroke="#1e2d3f" stroke-dasharray="4 6"/>
+                <line x1="0" y1="154.5" x2="600" y2="154.5" stroke="#1e2d3f" stroke-dasharray="4 6"/>
+                <text x="8" y="23.5" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">13,000'</text>
+                <text x="8" y="65.5" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">11,000'</text>
+                <text x="8" y="107.5" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">9,000'</text>
+                <text x="8" y="149.5" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">7,000'</text>
+
+                <!-- Dynamic Mountain Path -->
+                <path id="peak-area" d="" fill="url(#ridgeGrad)"/>
+                <path id="peak-line" d="" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Treeline dashed marker -->
+                <line id="treeline-line" x1="65" y1="68" x2="585" y2="68" stroke="#f59e0b" stroke-opacity="0.45" stroke-dasharray="5 5"/>
+                <text id="treeline-label" x="585" y="62" text-anchor="end" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10">TREELINE ~11,500'</text>
+                <!-- Summit Marker -->
+                <circle id="summit-dot" cx="340" cy="30" r="5.5" fill="#f59e0b" stroke="#090e14" stroke-width="2"/>
+                <circle id="base-dot" cx="110" cy="86" r="4.5" fill="#7dd3fc" stroke="#090e14" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="peak-metrics">
+              <div class="metric-box">
+                <span class="metric-label mono">SUMMIT</span>
+                <span id="metric-summit" class="metric-value mono hl-amber">13,050 ft</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label mono">BASE</span>
+                <span id="metric-base" class="metric-value mono">10,780 ft</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label mono">VERTICAL DROP</span>
+                <span id="metric-vert" class="metric-value mono hl-cyan">2,270 ft</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label mono">AVG SNOWFALL</span>
+                <span id="metric-snow" class="metric-value mono">350 in/yr</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack & Craft Section -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">03 // TOOLBOX</p>
+            <h2 class="section-title">How I Build</h2>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar">
+            <div class="pillar-icon icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 17l6-6-6-6M12 19h8"/>
+              </svg>
+            </div>
+            <h3>Web &amp; Edge Cloud</h3>
+            <p>
+              Fast, low-ops web apps and PWAs built with TypeScript, Vite, Cloudflare Workers,
+              D1 SQL, and automated end-to-end tests.
+            </p>
+            <div class="tags">
+              <span>TypeScript</span>
+              <span>Cloudflare Workers</span>
+              <span>SQL / D1</span>
+              <span>PWA</span>
+              <span>Playwright</span>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-icon icon-snow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="14" rx="2"/>
+                <path d="M8 21h8M12 18v3"/>
+              </svg>
+            </div>
+            <h3>.NET, Desktop &amp; Systems</h3>
+            <p>
+              Years of C# and .NET experience across WPF, WinForms, MVVM architectures,
+              and modern systems tooling — plus digging into Go.
+            </p>
+            <div class="tags">
+              <span>C#</span>
+              <span>.NET</span>
+              <span>WPF / XAML</span>
+              <span>Prism</span>
+              <span>Go</span>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="12" height="12" rx="2"/>
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+              </svg>
+            </div>
+            <h3>Embedded &amp; Hardware</h3>
+            <p>
+              Hands-on microcontroller projects where every kilobyte matters — PWM motor control,
+              LCD interfaces, real-time clocks, and custom Eagle PCBs.
+            </p>
+            <div class="tags">
+              <span>C++</span>
+              <span>Arduino</span>
+              <span>PlatformIO</span>
+              <span>PWM / RTC</span>
+              <span>Eagle PCB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="mono footer-coords">LOVELAND, COLORADO · 4,982 FT</span>
+        <span class="footer-copy">&copy; <span id="year"></span> Jared Romano</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/jaredromano" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/jaredromano/jaredromano.github.io" target="_blank" rel="noopener noreferrer">Site Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
